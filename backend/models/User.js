@@ -40,6 +40,7 @@ const userSchema = new mongoose.Schema(
     },
 
     /* ================= EDUCATION ================= */
+    state: String,
     college: String,
     degree: String,
     branch: String,

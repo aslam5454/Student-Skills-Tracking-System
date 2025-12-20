@@ -17,21 +17,26 @@ connectDB();
 /* Sign up */
 app.post("/signup", async (req, res) => {
   try {
-    const { fullName, email, password, role } = req.body;
+    const { fullName, email, password, role, state, college } = req.body;
 
+    // check if email exists
     const exists = await User.findOne({ email });
     if (exists) {
       return res.json({ message: "Email already exists" });
     }
 
+    // create user
     const user = await User.create({
       fullName,
       email,
       password,
-      role
+      role,
+      state,
+      college
     });
 
     res.json({ message: "Signup successful", user });
+
   } catch (err) {
     res.json({ message: "Signup failed", error: err.message });
   }
