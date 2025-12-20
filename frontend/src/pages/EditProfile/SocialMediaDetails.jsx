@@ -12,7 +12,7 @@ export default function SocialMediaDetails() {
       instagram: document.getElementById("instagram").value
     };
 
-    const res = await fetch("http://localhost:5000/update-profile", {
+    const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

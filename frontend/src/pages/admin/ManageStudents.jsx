@@ -22,7 +22,7 @@ export default function ManageStudents() {
     try {
       setLoading(true);
 
-      let url = `http://localhost:5000/admin/students?`;
+      let url = `https://open-university-data-integration.onrender.com/students?`;
       if (collegeFilter !== "All") url += `college=${collegeFilter}&`;
       if (questionFilter > 0) url += `minQuestions=${questionFilter}&`;
       if (activeFilter > 0) url += `minActiveDays=${activeFilter}&`;
@@ -40,7 +40,7 @@ export default function ManageStudents() {
 
   const fetchColleges = async () => {
     try {
-      const res = await fetch("http://localhost:5000/admin/colleges");
+      const res = await fetch("https://open-university-data-integration.onrender.com/admin/colleges");
       const data = await res.json();
       setColleges(data.colleges || []);
     } catch (err) {

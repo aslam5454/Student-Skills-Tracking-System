@@ -13,7 +13,7 @@ export default function PostNews() {
     }
 
     try {
-      const res = await fetch("http://127.0.0.1:5000/admin/news", {
+      const res = await fetch("https://open-university-data-integration.onrender.com/admin/news", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, description })

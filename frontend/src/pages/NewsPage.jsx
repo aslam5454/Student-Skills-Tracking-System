@@ -7,7 +7,7 @@ export default function NewsPage() {
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const res = await fetch("http://127.0.0.1:5000/admin/news");
+        const res = await fetch("https://open-university-data-integration.onrender.com/admin/news");
         const data = await res.json();
 
         setAdminMessages(data.news || []);
