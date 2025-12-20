@@ -11,13 +11,7 @@ const app = express();
 
 // =================== CORS FIX ===================
 app.use(
-  cors({
-    origin: [
-      "https://open-university-data-integration-an.vercel.app/",
-      "http://localhost:5173"
-    ],
-    credentials: true,
-  })
+  cors()
 );
 
 app.use(express.json());
@@ -384,7 +378,7 @@ app.get("/admin/colleges", async (req, res) => {
 });
 
 // ================= SERVER PORT for Render =================
-const PORT = process.env.PORT || 5000;
+const PORT = 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on ${PORT}`);
