@@ -1,10 +1,16 @@
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/Studentdb");
+    await mongoose.connect(process.env.MONGODB_URI, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true
+    });
     console.log("Database connected");
   } catch (err) {
-    console.log("Database Error: ", err);
+    console.log("Database Error: ", err.message);
+    process.exit(1);
   }
 };

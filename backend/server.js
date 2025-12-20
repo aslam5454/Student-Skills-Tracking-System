@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
 import fetch from "node-fetch";
 import { connectDB } from "./db.js";
 import { User } from "./models/User.js";
@@ -7,14 +8,20 @@ import Message from "./models/Message.js";
 import Job from "./models/Job.js";
 import Feedback from "./models/Feedback.js";
 
+dotenv.config();
+
 const app = express();
 
 // =================== CORS FIX ===================
-app.use(cors());
+app.use(cors({
+  origin: "*",
+  methods: "GET,POST,PUT,DELETE",
+  allowedHeaders: "Content-Type, Authorization"
+}));
 
 app.use(express.json());
 
-// connect database
+// CONNECT DATABASE
 connectDB();
 
 // ROOT CHECK
