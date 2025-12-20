@@ -14,6 +14,10 @@ app.use(express.json());
 // connect database
 connectDB();
 
+app.get("/",(req,res)=>{
+  res.send("connection establish");
+})
+
 /* Sign up */
 app.post("/signup", async (req, res) => {
   try {
