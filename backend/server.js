@@ -13,7 +13,7 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "https://open-university-data-integration-analytics-portal-eop70vdem.vercel.app",
+      "https://open-university-data-integration-an.vercel.app/",
       "http://localhost:5173"
     ],
     credentials: true,
