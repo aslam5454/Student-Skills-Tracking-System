@@ -8,28 +8,38 @@ import Job from "./models/Job.js";
 import Feedback from "./models/Feedback.js";
 
 const app = express();
-app.use(cors());
+
+// =================== CORS FIX ===================
+app.use(
+  cors({
+    origin: [
+      "https://open-university-data-integration-analytics-portal-eop70vdem.vercel.app",
+      "http://localhost:5173"
+    ],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 // connect database
 connectDB();
 
-app.get("/",(req,res)=>{
-  res.send("connection establish");
-})
+// ROOT CHECK
+app.get("/", (req, res) => {
+  res.send("Backend server running successfully");
+});
 
-/* Sign up */
+// =================== SIGNUP ===================
 app.post("/signup", async (req, res) => {
   try {
     const { fullName, email, password, role, state, college } = req.body;
 
-    // check if email exists
     const exists = await User.findOne({ email });
     if (exists) {
-      return res.json({ message: "Email already exists" });
+      return res.status(400).json({ message: "Email already exists" });
     }
 
-    // create user
     const user = await User.create({
       fullName,
       email,
@@ -39,36 +49,38 @@ app.post("/signup", async (req, res) => {
       college
     });
 
-    res.json({ message: "Signup successful", user });
+    return res.status(201).json({ message: "Signup successful", user });
 
   } catch (err) {
-    res.json({ message: "Signup failed", error: err.message });
+    return res.status(500).json({ message: "Signup failed", error: err.message });
   }
 });
 
-/* Login  */
+// =================== LOGIN ===================
 app.post("/login", async (req, res) => {
   try {
     const { email, password, role } = req.body;
 
     const user = await User.findOne({ email, password, role });
+
     if (!user) {
-      return res.json({ message: "Invalid login" });
+      return res.status(400).json({ message: "Invalid login" });
     }
 
-    res.json({ message: "Login successful", user });
+    return res.status(200).json({ message: "Login successful", user });
+
   } catch (err) {
-    res.json({ message: "Login failed", error: err.message });
+    return res.status(500).json({ message: "Login failed", error: err.message });
   }
 });
 
-// UPDATE PROFILE
+// =================== UPDATE PROFILE ===================
 app.post("/update-profile", async (req, res) => {
   try {
     const { userId, updates } = req.body;
 
     if (!userId || !updates) {
-      return res.json({ message: "Invalid request" });
+      return res.status(400).json({ message: "Invalid request" });
     }
 
     const updatedUser = await User.findByIdAndUpdate(
@@ -78,7 +90,7 @@ app.post("/update-profile", async (req, res) => {
     );
 
     if (!updatedUser) {
-      return res.json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
     res.json({
@@ -87,15 +99,11 @@ app.post("/update-profile", async (req, res) => {
     });
 
   } catch (err) {
-    console.error("Update profile error:", err);
-    res.status(500).json({
-      message: "Profile update failed"
-    });
+    return res.status(500).json({ message: "Profile update failed" });
   }
 });
 
-
-// leetcode
+// =================== LEETCODE API ===================
 app.get("/leetcode/:username", async (req, res) => {
   try {
     const { username } = req.params;
@@ -129,12 +137,9 @@ app.get("/leetcode/:username", async (req, res) => {
     const easy = stats.find(s => s.difficulty === "Easy")?.count || 0;
     const medium = stats.find(s => s.difficulty === "Medium")?.count || 0;
     const hard = stats.find(s => s.difficulty === "Hard")?.count || 0;
-    const totalQuestions =
-      stats.find(s => s.difficulty === "All")?.count || 0;
+    const totalQuestions = stats.find(s => s.difficulty === "All")?.count || 0;
 
-    const calendar = JSON.parse(
-      data.data.matchedUser.submissionCalendar || "{}"
-    );
+    const calendar = JSON.parse(data.data.matchedUser.submissionCalendar || "{}");
 
     const totalActiveDays = Object.keys(calendar).length;
     const score = easy + medium * 2 + hard * 3 + totalActiveDays;
@@ -156,6 +161,7 @@ app.get("/leetcode/:username", async (req, res) => {
       medium,
       hard
     });
+
   } catch (err) {
     res.json({
       totalQuestions: 0,
@@ -167,7 +173,7 @@ app.get("/leetcode/:username", async (req, res) => {
   }
 });
 
-/* ================= DASHBOARD ================= */
+// =================== DASHBOARD ===================
 app.get("/api/dashboard", async (req, res) => {
   try {
     const currentEmail = req.query.email?.toLowerCase();
@@ -210,16 +216,11 @@ app.get("/api/dashboard", async (req, res) => {
         global: sortedByScore.slice(0, 5),
 
         leetcode: [...users]
-          .sort(
-            (a, b) =>
-              (b.leetcodeSolved || 0) - (a.leetcodeSolved || 0)
-          )
+          .sort((a, b) => (b.leetcodeSolved || 0) - (a.leetcodeSolved || 0))
           .slice(0, 5),
 
         activedays: [...users]
-          .sort(
-            (a, b) => (b.activeDays || 0) - (a.activeDays || 0)
-          )
+          .sort((a, b) => (b.activeDays || 0) - (a.activeDays || 0))
           .slice(0, 5),
 
         certification: [...users]
@@ -231,22 +232,22 @@ app.get("/api/dashboard", async (req, res) => {
           .slice(0, 5)
       }
     });
+
   } catch (err) {
     res.status(500).json({ error: "Server Error" });
   }
 });
 
-//api post news
-
-app.post("/admin/news",async (req,res)=>{
+// =================== NEWS ===================
+app.post("/admin/news", async (req, res) => {
   try {
-    const {title,description} = req.body;
+    const { title, description } = req.body;
 
-    await Message.create({title: title, message: description});  
+    await Message.create({ title, message: description });
 
     res.json({
-      sucess:true,
-      message: "message send sucessfully" 
+      success: true,
+      message: "Message stored successfully"
     });
 
   } catch (err) {
@@ -257,8 +258,7 @@ app.post("/admin/news",async (req,res)=>{
   }
 });
 
-
-
+// =================== GET NEWS ===================
 app.get("/admin/news", async (req, res) => {
   try {
     const data = await Message.find({});
@@ -269,7 +269,6 @@ app.get("/admin/news", async (req, res) => {
     });
 
   } catch (err) {
-    console.log(err);
     res.status(500).json({
       success: false,
       message: "Server error"
@@ -277,7 +276,7 @@ app.get("/admin/news", async (req, res) => {
   }
 });
 
-
+// =================== POST JOB ===================
 app.post("/admin/jobs", async (req, res) => {
   const {
     jobTitle,
@@ -300,28 +299,46 @@ app.post("/admin/jobs", async (req, res) => {
   res.json({ success: true, message: "Job posted successfully" });
 });
 
-//get
-
+// =================== GET JOBS ===================
 app.get("/jobs", async (req, res) => {
   const jobs = await Job.find().sort({ createdAt: -1 });
   res.json({ success: true, jobs });
 });
 
-
-app.post("/feedback", async (req,res)=>{
+// =================== FEEDBACK POST ===================
+app.post("/feedback", async (req, res) => {
   try {
-    const {name,email,message} = req.body;
+    const { name, email, message } = req.body;
 
-    await Feedback.create({name,email,message});
+    await Feedback.create({ name, email, feedback: message });
 
-    res.json({success: true, msg: "Sucessfully feedback sumbit"});
+    res.json({
+      success: true,
+      msg: "Feedback submitted successfully"
+    });
 
-  }catch(err) {
+  } catch (err) {
     console.log(err);
+    res.status(500).json({ success: false });
   }
 });
 
-// ---------------- API: GET STUDENTS ----------------
+// =================== FEEDBACK GET ===================
+app.get("/feedback", async (req, res) => {
+  try {
+    const feedback = await Feedback.find().sort({ _id: -1 });
+
+    res.json({
+      success: true,
+      feedback
+    });
+
+  } catch (err) {
+    res.status(500).json({ success: false });
+  }
+});
+
+// =================== GET STUDENTS ===================
 app.get("/admin/students", async (req, res) => {
   try {
     const { college, minQuestions, minActiveDays } = req.query;
@@ -351,7 +368,7 @@ app.get("/admin/students", async (req, res) => {
   }
 });
 
-// ---------------- API: GET UNIQUE COLLEGES ----------------
+// =================== GET COLLEGES ===================
 app.get("/admin/colleges", async (req, res) => {
   try {
     const colleges = await User.distinct("college", {
@@ -366,45 +383,9 @@ app.get("/admin/colleges", async (req, res) => {
   }
 });
 
-//feedback post
-app.post("/feedback", async (req, res) => {
-  try {
-    const { name, email, message } = req.body;
+// ================= SERVER PORT for Render =================
+const PORT = process.env.PORT || 5000;
 
-    await Feedback.create({
-      name,
-      email,
-      feedback: message
-    });
-
-    res.json({
-      success: true,
-      msg: "Successfully feedback submit"
-    });
-
-  } catch (err) {
-    console.log(err);
-  }
-});
-
-
-//feedback get
-app.get("/feedback", async (req, res) => {
-  try {
-    const feedback = await Feedback.find().sort({ _id: -1 });
-
-    res.json({
-      success: true,
-      feedback
-    });
-
-  } catch (err) {
-    console.log(err);
-  }
-});
-
-
-/* ================= SERVER ================= */
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+app.listen(PORT, () => {
+  console.log(`Server running on ${PORT}`);
 });
