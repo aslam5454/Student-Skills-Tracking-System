@@ -22,7 +22,7 @@ export default function ManageStudents() {
     try {
       setLoading(true);
 
-      let url = `https://open-university-data-integration.onrender.com/students?`;
+      let url = `https://open-university-data-integration.onrender.com/admin/students?`;
       if (collegeFilter !== "All") url += `college=${collegeFilter}&`;
       if (questionFilter > 0) url += `minQuestions=${questionFilter}&`;
       if (activeFilter > 0) url += `minActiveDays=${activeFilter}&`;

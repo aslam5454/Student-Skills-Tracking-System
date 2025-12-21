@@ -10,14 +10,28 @@ export default function Navbar() {
 
   const goProfile = () => {
     setOpen(false);
-    if (!isLoggedIn) navigate("/login");
-    else navigate("/profile");
+
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    // Redirect based on role
+    if (user?.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/portfolio");
+    }
   };
 
   const goTo = (path) => {
     setOpen(false);
     navigate(path);
   };
+
+  const role = isLoggedIn ? JSON.parse(localStorage.getItem("user"))?.role : null;
 
   return (
     <>
@@ -43,7 +57,7 @@ export default function Navbar() {
           {/* DESKTOP MENU */}
           <nav className="hidden md:flex items-center gap-6 text-[13px] text-gray-300">
             {[
-              { label: "Profile", onClick: goProfile },
+              { label: role === "admin" ? "Admin Panel" : "Portfolio", onClick: goProfile },
               { label: "About", onClick: () => goTo("/about") },
               { label: "Contact", onClick: () => goTo("/contact") }
             ].map((item, i) => (
@@ -77,8 +91,7 @@ export default function Navbar() {
             >
               Login
             </button>
-          ):
-          (
+          ) : (
             <button
               onClick={() => Logout(navigate)}
               className="
@@ -117,7 +130,7 @@ export default function Navbar() {
         <div className="px-5 space-y-4 text-gray-200 text-base">
 
           <p onClick={goProfile} className="cursor-pointer hover:text-white">
-            Profile Tracker
+            {role === "admin" ? "Admin Panel" : "Portfolio"}
           </p>
 
           <p onClick={() => goTo("/about")} className="cursor-pointer hover:text-white">

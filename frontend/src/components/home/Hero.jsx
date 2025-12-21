@@ -6,8 +6,18 @@ export default function Hero() {
   const isLoggedIn = !!localStorage.getItem("user");
 
   const handleCTA = () => {
-    if (!isLoggedIn) navigate("/login");
-    else navigate("/portfolio");
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user?.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/portfolio");
+    }
   };
 
   return (
@@ -58,20 +68,8 @@ export default function Hero() {
                 transition font-semibold shadow-md text-sm
               "
             >
-              {isLoggedIn ? "Your Portfolio" :"Get Started"}
+              {isLoggedIn ? "Continue" :"Get Started"}
             </button>
-
-            {/* <button
-              onClick={() => navigate("/portfolio")}
-              className="
-                px-7 py-2.5 rounded-xl
-                border border-white/20
-                bg-white/5 backdrop-blur-xl
-                hover:bg-white/10 transition text-sm
-              "
-            >
-              View Demo
-            </button> */}
 
           </div>
         </div>

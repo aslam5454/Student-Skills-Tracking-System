@@ -8,8 +8,18 @@ export default function HomePage() {
   const isLoggedIn = !!localStorage.getItem("user");
 
   const handleCTA = () => {
-    if (!isLoggedIn) navigate("/login");
-    else navigate("/portfolio");
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (user?.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/portfolio");
+    }
   };
 
   return (
