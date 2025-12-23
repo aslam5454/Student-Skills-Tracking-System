@@ -17,7 +17,7 @@ export default function ProfileDetails() {
     reader.onloadend = async () => {
       const base64CV = reader.result;
 
-      const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
+      const res = await fetch("http://localhost:5000/update-profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -55,7 +55,7 @@ export default function ProfileDetails() {
       location: document.getElementById("location").value,
     };
 
-    const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
+    const res = await fetch("http://localhost:5000/update-profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

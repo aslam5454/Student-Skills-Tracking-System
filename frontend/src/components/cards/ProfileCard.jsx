@@ -12,6 +12,12 @@ export default function ProfileCard() {
     );
   }
 
+  const avatarUrl = user?.profileImage
+    ? user.profileImage
+    : `https://ui-avatars.com/api/?name=${
+        (user?.firstName || user?.fullName || "U")[0].toUpperCase()
+      }&background=4F46E5&color=fff&rounded=true&size=128`;
+
   return (
     <div
       className="
@@ -28,7 +34,7 @@ export default function ProfileCard() {
       {/* Profile Photo */}
       <div className="flex justify-center">
         <img
-          src={user.profileImage || "https://i.pravatar.cc/150"}
+          src={avatarUrl}
           alt="profile"
           className="
           w-28 h-28 rounded-full 

@@ -13,11 +13,11 @@ export default function Dashboard() {
   const [feedbacks, setFeedbacks] = useState([]);
 
   useEffect(() => {
-    fetch("https://open-university-data-integration.onrender.com/api/dashboard")
+    fetch("http://localhost:5000/api/dashboard")
       .then(res => res.json())
       .then(data => setDashboard(data));
 
-    fetch("https://open-university-data-integration.onrender.com/feedback")
+    fetch("http://localhost:5000/feedback")
       .then(res => res.json())
       .then(data => setFeedbacks(data.feedback || []));
   }, []);

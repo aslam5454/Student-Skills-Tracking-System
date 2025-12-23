@@ -171,7 +171,7 @@ export default function Signup({ setShowSignup }) {
     try {
       setLoading(true);
 
-      const res = await fetch("https://open-university-data-integration.onrender.com/signup", {
+      const res = await fetch("http://localhost:5000/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, password, role, state, college }),

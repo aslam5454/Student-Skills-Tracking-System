@@ -3,21 +3,26 @@ import { useNavigate } from "react-router-dom";
 export default function Hero() {
 
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("user");
+
+  const rawUser = localStorage.getItem("user");
+  const user = rawUser ? JSON.parse(rawUser) : null;
+  const isLoggedIn = !!user;
 
   const handleCTA = () => {
+
     if (!isLoggedIn) {
       navigate("/login");
       return;
     }
 
-    const user = JSON.parse(localStorage.getItem("user"));
+    const role = user?.role?.toString().toLowerCase();
 
-    if (user?.role === "admin") {
+    if (role === "admin") {
       navigate("/admin");
-    } else {
-      navigate("/portfolio");
+      return;
     }
+
+    navigate("/portfolio");
   };
 
   return (
@@ -41,7 +46,7 @@ export default function Hero() {
             Smart • Secure • Modern
           </span>
 
-          {/* TITLE — smaller */}
+          {/* TITLE */}
           <h1 className="text-3xl md:text-5xl font-extrabold leading-snug tracking-tight">
             Empowering India’s{" "}
             <span className="text-transparent bg-clip-text
@@ -50,15 +55,14 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* DESCRIPTION — smaller */}
+          {/* DESCRIPTION */}
           <p className="mt-4 text-gray-400 max-w-md text-base leading-relaxed">
             Student information in India is scattered. CodeProfile connects
             learning platforms, activity data and analytics into one smart system.
           </p>
 
-          {/* BUTTONS */}
+          {/* BUTTON */}
           <div className="mt-10 flex gap-4 flex-wrap">
-
             <button
               onClick={handleCTA}
               className="
@@ -68,13 +72,16 @@ export default function Hero() {
                 transition font-semibold shadow-md text-sm
               "
             >
-              {isLoggedIn ? "Continue" :"Get Started"}
+              {!isLoggedIn
+                ? "Get Started"
+                : user?.role?.toString().toLowerCase() === "admin"
+                ? "Go to Admin"
+                : "Your Portfolio"}
             </button>
-
           </div>
         </div>
 
-        {/* RIGHT SIDE – 3D CARD STACK */}
+        {/* RIGHT SIDE */}
         <div className="relative flex justify-center">
 
           <div className="absolute inset-0 bg-gradient-to-br

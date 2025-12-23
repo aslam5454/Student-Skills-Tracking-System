@@ -6,32 +6,36 @@ import Logout from "../../helper/Logout";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("user");
+
+  const rawUser = localStorage.getItem("user");
+  const user = rawUser ? JSON.parse(rawUser) : null;
+  const isLoggedIn = !!user;
+
+  const userRole = user?.role?.toString().toLowerCase();
 
   const goProfile = () => {
     setOpen(false);
 
+    // no login → go login
     if (!isLoggedIn) {
       navigate("/login");
       return;
     }
 
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    // Redirect based on role
-    if (user?.role === "admin") {
+    // admin → admin dashboard
+    if (userRole === "admin") {
       navigate("/admin");
-    } else {
-      navigate("/portfolio");
+      return;
     }
+
+    // normal user → profile
+    navigate("/portfolio");
   };
 
   const goTo = (path) => {
     setOpen(false);
     navigate(path);
   };
-
-  const role = isLoggedIn ? JSON.parse(localStorage.getItem("user"))?.role : null;
 
   return (
     <>
@@ -57,7 +61,10 @@ export default function Navbar() {
           {/* DESKTOP MENU */}
           <nav className="hidden md:flex items-center gap-6 text-[13px] text-gray-300">
             {[
-              { label: role === "admin" ? "Admin Panel" : "Portfolio", onClick: goProfile },
+              { 
+                label: userRole === "admin" ? "Admin Panel" : "Profile", 
+                onClick: goProfile 
+              },
               { label: "About", onClick: () => goTo("/about") },
               { label: "Contact", onClick: () => goTo("/contact") }
             ].map((item, i) => (
@@ -78,7 +85,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* LOGIN BUTTON */}
+          {/* LOGIN / LOGOUT BUTTON */}
           {!isLoggedIn ? (
             <button
               onClick={() => goTo("/login")}
@@ -130,7 +137,7 @@ export default function Navbar() {
         <div className="px-5 space-y-4 text-gray-200 text-base">
 
           <p onClick={goProfile} className="cursor-pointer hover:text-white">
-            {role === "admin" ? "Admin Panel" : "Portfolio"}
+            {userRole === "admin" ? "Admin Dashboard" : "Profile Tracker"}
           </p>
 
           <p onClick={() => goTo("/about")} className="cursor-pointer hover:text-white">

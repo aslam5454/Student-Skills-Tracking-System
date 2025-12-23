@@ -39,7 +39,7 @@ export default function Dashboard() {
     async function loadStats() {
       try {
         const res = await fetch(
-          `https://open-university-data-integration.onrender.com/leetcode/${user.leetcode}`
+          `http://localhost:5000/leetcode/${user.leetcode}`
         );
         const data = await res.json();
 

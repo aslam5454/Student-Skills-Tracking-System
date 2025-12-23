@@ -16,7 +16,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch(`https://open-university-data-integration.onrender.com/api/dashboard?email=${currentUserEmail}`)
+    fetch(`http://localhost:5000/api/dashboard?email=${currentUserEmail}`)
       .then(res => res.json())
       .then(data => setDashboard(data))
       .catch(err => console.log(err))

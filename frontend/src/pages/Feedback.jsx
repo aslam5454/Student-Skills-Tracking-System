@@ -14,7 +14,7 @@ export default function Feedback() {
     }
 
     try {
-      const responce = await fetch("https://open-university-data-integration.onrender.com/feedback",{
+      const responce = await fetch("http://127.0.0.1:5000/feedback",{
         method : "POST",
         headers : {
           "Content-Type" : "application/json",

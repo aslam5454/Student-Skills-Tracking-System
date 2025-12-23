@@ -5,21 +5,26 @@ import Footer from "../components/home/Footer";
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("user");
+
+  const rawUser = localStorage.getItem("user");
+  const user = rawUser ? JSON.parse(rawUser) : null;
+  const isLoggedIn = !!user;
+
+  const userRole = user?.role?.toString().toLowerCase();
 
   const handleCTA = () => {
+
     if (!isLoggedIn) {
       navigate("/login");
       return;
     }
 
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    if (user?.role === "admin") {
+    if (userRole === "admin") {
       navigate("/admin");
-    } else {
-      navigate("/portfolio");
+      return;
     }
+
+    navigate("/portfolio");
   };
 
   return (
@@ -89,7 +94,11 @@ export default function HomePage() {
           onClick={handleCTA}
           className="mt-5 px-7 py-2 bg-black rounded-xl text-sm hover:bg-gray-900 transition"
         >
-          {isLoggedIn ? "Explore" : "Create Account"}
+          {!isLoggedIn
+            ? "Create Account"
+            : userRole === "admin"
+            ? "Go to Admin"
+            : "Explore"}
         </button>
       </section>
 

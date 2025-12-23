@@ -8,7 +8,7 @@ export default function OpportunityPage() {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const res = await fetch("https://open-university-data-integration.onrender.com/jobs");
+        const res = await fetch("http://127.0.0.1:5000/jobs");
         const data = await res.json();
         setJobs(data.jobs || []);
         setLoading(false);

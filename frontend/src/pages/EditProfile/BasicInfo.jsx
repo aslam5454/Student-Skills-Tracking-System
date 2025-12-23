@@ -13,7 +13,7 @@ export default function BasicInfo() {
     reader.onloadend = async () => {
       const base64Image = reader.result;
 
-      const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
+      const res = await fetch("http://localhost:5000/update-profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -33,7 +33,7 @@ export default function BasicInfo() {
   };
 
   const handleRemoveImage = async () => {
-    const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
+    const res = await fetch("http://localhost:5000/update-profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -58,7 +58,7 @@ export default function BasicInfo() {
       country: document.getElementById("country").value
     };
 
-    const res = await fetch("https://open-university-data-integration.onrender.com/update-profile", {
+    const res = await fetch("http://localhost:5000/update-profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
